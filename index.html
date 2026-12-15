@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Estudo de caso técnico do MERAXES — Plataforma de Gestão Automotiva. Arquitetura, modelagem de domínio, engenharia de dados e isolamento multi-tenant.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MERAXES — Estudo de Caso Técnico">
+  <meta property="og:description" content="Da regra de negócio à arquitetura. Engenharia de software aplicada à gestão automotiva.">
+  <title>MERAXES — Estudo de Caso Técnico</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="MERAXES — início">
+        <img class="brand-mark-image" src="assets/meraxes-mark.png" alt="" width="31" height="31">
+        <span class="brand-name">MERAXES<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#visao">Visão</a>
+        <a href="#arquitetura">Arquitetura</a>
+        <a href="#dados">Dados &amp; segurança</a>
+        <a href="#decisoes">Decisões</a>
+        <a href="#showcase">Showcase</a>
+      </nav>
+      <a class="header-link" href="#contato">Contato <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero section" id="inicio">
+      <div class="hero-grid container">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> ESTUDO DE CASO · ENGENHARIA DE SOFTWARE</p>
+          <p class="hero-kicker">PLATAFORMA DE GESTÃO AUTOMOTIVA</p>
+          <h1>MERAXES<span class="hero-period">.</span></h1>
+          <p class="hero-subtitle">Da regra de negócio à arquitetura.</p>
+          <p class="hero-description">Uma plataforma de gestão automotiva concebida para organizar operações comerciais, estoque, consignações, vendas, contratos e financeiro a partir de regras de domínio explícitas e consistência transacional.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#arquitetura">Explorar arquitetura <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#decisoes">Ver decisões técnicas <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-meta">
+            <span><i class="status-dot"></i> ERP automotivo SaaS</span>
+            <span>Arquitetura orientada a domínio</span>
+            <span>AI-Assisted Development</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Representação abstrata da arquitetura MERAXES">
+          <div class="visual-orbit orbit-one"></div>
+          <div class="visual-orbit orbit-two"></div>
+          <div class="visual-core">
+            <span class="core-overline">DOMAIN ENGINEERING</span>
+            <strong>M</strong>
+            <span class="core-caption">AUTOMOTIVE<br>MANAGEMENT</span>
+          </div>
+          <div class="visual-node node-top"><span class="node-icon">01</span><span>DOMÍNIO</span></div>
+          <div class="visual-node node-right"><span class="node-icon">02</span><span>DADOS</span></div>
+          <div class="visual-node node-bottom"><span class="node-icon">03</span><span>CONTROLE</span></div>
+          <div class="visual-node node-left"><span class="node-icon">04</span><span>PROCESSOS</span></div>
+          <div class="visual-caption">PRECISÃO EM MOVIMENTO</div>
+        </div>
+      </div>
+      <div class="hero-bottom container">
+        <span>01 / VISÃO EXECUTIVA</span>
+        <span class="hero-bottom-rule"></span>
+        <span>CASE STUDY · MERAXES</span>
+      </div>
+    </section>
+
+    <section class="section section-light" id="visao">
+      <div class="container">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow eyebrow-dark">01 — CONTEXTO E PROPOSTA DE VALOR</p>
+            <h2>Operações complexas exigem<br><em>regras consistentes.</em></h2>
+          </div>
+          <p class="section-intro">O desafio não é apenas registrar veículos e vendas. É manter a integridade de uma operação na qual estoque, clientes, consignações, reservas, contratos e recebimentos compartilham estados e dependências.</p>
+        </div>
+
+        <div class="problem-grid">
+          <article class="problem-card">
+            <span class="card-index">A / OPERAÇÃO</span>
+            <h3>Fragmentação de processos</h3>
+            <p>Informações comerciais e operacionais distribuídas entre rotinas distintas dificultam a rastreabilidade e aumentam o risco de decisões contraditórias.</p>
+          </article>
+          <article class="problem-card">
+            <span class="card-index">B / DOMÍNIO</span>
+            <h3>Estados interdependentes</h3>
+            <p>Um veículo não pode ser tratado como um cadastro isolado: sua disponibilidade depende de origem, preparação, consignação, reserva, venda e documentação.</p>
+          </article>
+          <article class="problem-card">
+            <span class="card-index">C / CONTROLE</span>
+            <h3>Governança operacional</h3>
+            <p>Permissões, aprovações, integridade financeira e histórico de alterações precisam ser aplicados de forma uniforme, e não apenas na interface.</p>
+          </article>
+        </div>
+
+        <div class="value-band">
+          <div class="value-label">PROPOSTA DE VALOR</div>
+          <div class="value-copy">
+            <h3>Uma base operacional integrada, preparada para evolução SaaS multi-tenant.</h3>
+            <p>O MERAXES organiza capacidades de negócio em módulos conectados por contratos explícitos, com validações críticas no backend e persistência relacional governada.</p>
+          </div>
+          <div class="value-tag">DOMAIN<br>FIRST</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="arquitetura">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">02 — ARQUITETURA DA SOLUÇÃO</p>
+          <h2>Responsabilidades claras.<br><em>Fronteiras explícitas.</em></h2>
+          <p class="section-intro">A arquitetura separa a experiência do usuário, a integração, a execução das regras e a persistência. Enquanto o frontend conduz a interação, o backend valida e orquestra as operações de negócio.</p>
+        </div>
+
+        <div class="architecture-panel">
+          <div class="architecture-topline"><span>VISÃO MACRO DO ECOSSISTEMA</span><span>CAMADAS E CONTRATOS</span></div>
+          <div class="architecture-flow">
+            <article class="architecture-layer layer-frontend">
+              <div class="layer-symbol">UI</div>
+              <div class="layer-content">
+                <span class="layer-label">CAMADA 01</span>
+                <h3>Frontend Web</h3>
+                <p>React · TypeScript · Vite · TanStack Query</p>
+                <small>Interface, navegação, formulários, estado de apresentação e feedback operacional.</small>
+              </div>
+              <span class="layer-side">EXPERIÊNCIA</span>
+            </article>
+            <div class="flow-connector"><span>DTOs · Services · RPC contracts</span><i></i></div>
+            <article class="architecture-layer layer-api">
+              <div class="layer-symbol">API</div>
+              <div class="layer-content">
+                <span class="layer-label">CAMADA 02</span>
+                <h3>Services · RPCs · Edge Functions</h3>
+                <p>Supabase Client · PostgreSQL Functions · Edge Runtime</p>
+                <small>Contratos de integração, autorização, validações, orquestração e operações transacionais.</small>
+              </div>
+              <span class="layer-side">APLICAÇÃO</span>
+            </article>
+            <div class="flow-connector"><span>Transações · Constraints · RLS</span><i></i></div>
+            <article class="architecture-layer layer-data">
+              <div class="layer-symbol">DB</div>
+              <div class="layer-content">
+                <span class="layer-label">CAMADA 03</span>
+                <h3>PostgreSQL &amp; Supabase</h3>
+                <p>Database · Auth · Storage · Realtime</p>
+                <small>Persistência relacional, integridade referencial, políticas de acesso, funções e trilhas de auditoria.</small>
+              </div>
+              <span class="layer-side">DADOS</span>
+            </article>
+          </div>
+          <div class="hosting-strip">
+            <span class="hosting-icon">↗</span>
+            <div><strong>Netlify · publicação do frontend</strong><small>Distribuição do bundle web estático; regras de negócio e dados permanecem no backend.</small></div>
+            <span class="hosting-note">DELIVERY LAYER</span>
+          </div>
+        </div>
+
+        <div class="architecture-principles">
+          <article><span>01</span><h3>Backend First</h3><p>Regras críticas e decisões transacionais são executadas no servidor.</p></article>
+          <article><span>02</span><h3>RPC First</h3><p>Operações de negócio relevantes usam contratos de serviço explícitos.</p></article>
+          <article><span>03</span><h3>Frontend Stateless</h3><p>A interface não é fonte de verdade para estado comercial ou financeiro.</p></article>
+          <article><span>04</span><h3>Audit First</h3><p>Eventos relevantes são associados a ator, Tenant e entidade de domínio.</p></article>
+        </div>
+
+        <div class="module-section">
+          <div class="module-heading"><span class="eyebrow">MAPA FUNCIONAL</span><p>Capacidades organizadas por contexto de negócio</p></div>
+          <div class="module-grid">
+            <div class="module-item"><span>01</span><strong>Clientes &amp; Leads</strong><small>Relacionamento e captação</small></div>
+            <div class="module-item"><span>02</span><strong>Veículos</strong><small>Cadastro, estoque e preparação</small></div>
+            <div class="module-item"><span>03</span><strong>Consignações</strong><small>Origem, vínculo e formalização</small></div>
+            <div class="module-item"><span>04</span><strong>Vendas</strong><small>Negociação e fechamento</small></div>
+            <div class="module-item"><span>05</span><strong>Contratos</strong><small>Modelos, revisões e documentos</small></div>
+            <div class="module-item"><span>06</span><strong>Financeiro</strong><small>Recebíveis, pagamentos e contas</small></div>
+            <div class="module-item"><span>07</span><strong>Aprovações</strong><small>Alçadas e workflow</small></div>
+            <div class="module-item"><span>08</span><strong>Segurança &amp; Administração</strong><small>RBAC, Tenant e auditoria</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="dados">
+      <div class="container">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow eyebrow-dark">03 — ENGENHARIA DE DADOS E SEGURANÇA</p>
+            <h2>O domínio orienta<br><em>o modelo relacional.</em></h2>
+          </div>
+          <p class="section-intro">A persistência foi estruturada em torno de entidades operacionais e seus vínculos. O Tenant atravessa o modelo de autorização, as consultas administrativas e os fluxos transacionais.</p>
+        </div>
+
+        <div class="data-layout">
+          <div class="data-copy">
+            <div class="data-point"><span class="data-number">01</span><div><h3>Identidade e contexto</h3><p><code>tenants</code>, <code>profiles</code>, <code>roles</code>, <code>permissions</code> e <code>role_permissions</code> estruturam a identidade organizacional e a autorização por perfil.</p></div></div>
+            <div class="data-point"><span class="data-number">02</span><div><h3>Entidades de negócio</h3><p>Veículos, clientes, consignações, vendas, contratos, reservas e estruturas financeiras se relacionam por chaves e referências de domínio explícitas.</p></div></div>
+            <div class="data-point"><span class="data-number">03</span><div><h3>Regras no banco</h3><p>RPCs transacionais, constraints, validações e bloqueios concorrentes protegem operações cuja integridade não pode depender da sequência de ações no navegador.</p></div></div>
+            <div class="data-point"><span class="data-number">04</span><div><h3>Rastreabilidade</h3><p>O registro de eventos associa ações a entidades e atores, permitindo reconstruir decisões operacionais relevantes.</p></div></div>
+          </div>
+          <aside class="data-visual">
+            <div class="data-visual-head"><span>MODELO CONCEITUAL</span><span class="mini-dot"></span></div>
+            <div class="entity entity-tenant"><strong>TENANT</strong><small>escopo organizacional</small></div>
+            <div class="entity-branch"><i></i><i></i><i></i></div>
+            <div class="entity-row">
+              <div class="entity"><strong>IDENTIDADE</strong><small>profiles · roles</small></div>
+              <div class="entity"><strong>OPERAÇÃO</strong><small>vehicles · sales</small></div>
+              <div class="entity"><strong>GOVERNANÇA</strong><small>policies · audit</small></div>
+            </div>
+            <div class="entity-footnote">REFERÊNCIAS E REGRAS DE INTEGRIDADE NO POSTGRESQL</div>
+          </aside>
+        </div>
+
+        <div class="security-metrics" aria-label="Indicadores estruturais observados no banco">
+          <div class="metric"><strong>44</strong><span>tabelas públicas<br>com RLS habilitado</span></div>
+          <div class="metric"><strong>136</strong><span>políticas RLS<br>no schema público</span></div>
+          <div class="metric"><strong>36</strong><span>tabelas com<br>políticas associadas</span></div>
+          <div class="metric"><strong>04</strong><span>tabelas com<br>FORCE RLS</span></div>
+        </div>
+        <p class="security-note"><strong>Governança e evolução contínua:</strong> A arquitetura combina políticas de RLS no PostgreSQL e funções transacionais (RPCs) para garantir o isolamento por Tenant e o controle de acesso baseado em papéis (RBAC). A cada novo módulo, esse conjunto passa por auditorias, revisão de privilégios e processos de endurecimento (hardening).</p>
+      </div>
+    </section>
+
+    <section class="section section-accent" id="decisoes">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">04 — DECISÕES TÉCNICAS E TRADE-OFFS</p>
+          <h2>Engenharia aparece<br><em>nas decisões difíceis.</em></h2>
+          <p class="section-intro">Três problemas concretos demonstram como regras de domínio foram deslocadas da interface para operações controladas no backend.</p>
+        </div>
+
+        <div class="decision-list">
+          <article class="decision-card">
+            <div class="decision-number">01</div>
+            <div class="decision-main">
+              <div class="decision-tags"><span>DOMÍNIO</span><span>CONCORRÊNCIA</span></div>
+              <h3>Gerenciamento do ciclo de vida do veículo</h3>
+              <p>O status do veículo não é um atributo livre de edição. A criação define a origem e o estado inicial. Publicação, reserva, consignação e venda seguem operações específicas, cada uma com suas próprias pré-condições.</p>
+              <div class="decision-detail"><strong>Decisão aplicada</strong><span>Centralizar transições relevantes em RPCs, validar Tenant e perfil, aplicar bloqueios de concorrência e registrar eventos de auditoria.</span></div>
+            </div>
+            <div class="decision-side"><span>TRADE-OFF</span><p>Mais validações no backend e maior rigor nos contratos em troca de menor risco de estados contraditórios.</p></div>
+          </article>
+
+          <article class="decision-card">
+            <div class="decision-number">02</div>
+            <div class="decision-main">
+              <div class="decision-tags"><span>VENDAS</span><span>FINANCEIRO</span></div>
+              <h3>Finalização de venda como processo transacional</h3>
+              <p>O fechamento valida cliente, veículo, condição de pagamento e soma dos componentes. Instituições financeiras são verificadas no contexto do Tenant. Descontos abaixo do mínimo seguem para aprovação, em vez de serem decididos pela interface.</p>
+              <div class="decision-detail"><strong>Decisão aplicada</strong><span>Um ponto de entrada no backend coordena validações, bloqueio do veículo, fluxo de aprovação e integração com os registros financeiros.</span></div>
+            </div>
+            <div class="decision-side"><span>TRADE-OFF</span><p>Contratos de entrada mais ricos e validação transacional reduzem divergências entre venda, condição comercial e recebimento.</p></div>
+          </article>
+
+          <article class="decision-card">
+            <div class="decision-number">03</div>
+            <div class="decision-main">
+              <div class="decision-tags"><span>CONSIGNAÇÃO</span><span>CONTRATOS</span></div>
+              <h3>Publicação condicionada à formalização</h3>
+              <p>A assinatura de uma consignação verifica origem e proprietário do veículo, estado operacional, existência de imagens e foto de capa, contrato assinado e ausência de venda concluída ou reserva ativa.</p>
+              <div class="decision-detail"><strong>Decisão aplicada</strong><span>Bloqueio do veículo e da consignação em ordem definida, revalidação dos estados e atualização coordenada com trilha de auditoria.</span></div>
+            </div>
+            <div class="decision-side"><span>TRADE-OFF</span><p>O processo fica mais restritivo, mas impede disponibilização comercial antes do cumprimento das condições contratuais.</p></div>
+          </article>
+        </div>
+        <div class="decision-footnote"><span class="footnote-mark">!</span><p>As decisões acima refletem a arquitetura implementada no núcleo do sistema, estruturada para evoluir em ciclos contínuos de homologação, testes e governança.</p></div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="processo">
+      <div class="container process-grid">
+        <div>
+          <p class="eyebrow eyebrow-dark">05 — PROCESSO DE ENGENHARIA</p>
+          <h2>IA acelera a execução.<br><em>Responsabilidade não se delega.</em></h2>
+          <p class="process-lead">O desenvolvimento combina engenharia de requisitos, arquitetura orientada a domínio e ferramentas de IA para acelerar a implementação. As decisões técnicas, a revisão e a validação permanecem sob responsabilidade humana.</p>
+        </div>
+        <div class="process-steps">
+          <div class="process-step"><span>01</span><div><strong>Requisitos e domínio</strong><p>Mapeamento de processos, entidades, estados, exceções e critérios de aceite.</p></div></div>
+          <div class="process-step"><span>02</span><div><strong>Arquitetura e contratos</strong><p>Definição de responsabilidades, fronteiras, RPCs, modelos de dados e políticas de acesso.</p></div></div>
+          <div class="process-step"><span>03</span><div><strong>Desenvolvimento assistido por IA</strong><p>Geração e refatoração aceleradas, com contexto arquitetural e escopo delimitado.</p></div></div>
+          <div class="process-step"><span>04</span><div><strong>Revisão e validação</strong><p>Inspeção de código e SQL, auditoria de contratos, testes, regressão e homologação por etapas.</p></div></div>
+        </div>
+        <div class="ai-statement"><span>AI-ASSISTED SOFTWARE DEVELOPMENT</span><p>“A IA contribui com velocidade. A responsabilidade sobre arquitetura, código, segurança e resultado técnico permanece humana.”</p></div>
+      </div>
+    </section>
+
+    <section class="section section-dark showcase-section" id="showcase">
+      <div class="container">
+        <div class="section-heading split-heading">
+          <div><p class="eyebrow">06 — SHOWCASE DO PRODUTO</p><h2>Da arquitetura<br><em>à operação.</em></h2></div>
+          <p class="section-intro">Espaço reservado para demonstrar a experiência real do produto, seus módulos e os fluxos operacionais que materializam as decisões de engenharia.</p>
+        </div>
+
+        <div class="showcase-video placeholder" aria-label="Espaço reservado para vídeo demonstrativo">
+          <div class="play-button" aria-hidden="true">▶</div>
+          <div class="placeholder-copy"><span>VÍDEO DEMONSTRATIVO</span><strong>Visão geral da plataforma MERAXES</strong><small>Substitua este bloco pelo embed do vídeo (YouTube ou arquivo hospedado).</small></div>
+          <span class="placeholder-index">SHOWCASE / 01</span>
+        </div>
+
+        <div class="screenshots-grid">
+          <div class="screenshot placeholder"><span class="placeholder-index">02 / DASHBOARD</span><div class="screen-frame"><div class="screen-top"><i></i><i></i><i></i></div><div class="screen-lines"><b></b><b></b><b></b></div><div class="screen-bars"><i></i><i></i><i></i><i></i></div></div><div class="placeholder-copy"><span>CAPTURA DE TELA</span><strong>Visão gerencial</strong><small>Inserir screenshot do dashboard.</small></div></div>
+          <div class="screenshot placeholder"><span class="placeholder-index">03 / OPERAÇÃO</span><div class="screen-frame"><div class="screen-top"><i></i><i></i><i></i></div><div class="screen-table"><i></i><i></i><i></i><i></i></div></div><div class="placeholder-copy"><span>CAPTURA DE TELA</span><strong>Gestão de veículos</strong><small>Inserir screenshot do módulo de veículos.</small></div></div>
+          <div class="screenshot placeholder"><span class="placeholder-index">04 / FINANCEIRO</span><div class="screen-frame"><div class="screen-top"><i></i><i></i><i></i></div><div class="screen-finance"><b></b><b></b><b></b></div></div><div class="placeholder-copy"><span>CAPTURA DE TELA</span><strong>Fluxo financeiro</strong><small>Inserir screenshot de vendas ou financeiro.</small></div></div>
+        </div>
+        <p class="showcase-disclaimer">Os quadros acima são placeholders de apresentação. Substitua-os por capturas autorizadas e anonimizadas, sem dados pessoais, credenciais ou informações comerciais de clientes.</p>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contato">
+      <div class="container contact-inner">
+        <div><p class="eyebrow">07 — CONTATO PROFISSIONAL</p><h2>Da regra de negócio<br>à arquitetura.</h2><p>Arquitetura de soluções · Sistemas corporativos · ERP · Integração · Engenharia de dados</p></div>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/fabio-devita/" target="_blank" rel="noopener noreferrer"><span>LINKEDIN</span><strong>Perfil profissional ↗</strong></a>
+          <a href="https://github.com/DevitaMaster" target="_blank" rel="noopener noreferrer"><span>GITHUB</span><strong>DevitaMaster ↗</strong></a>
+          <a href="mailto:fabiodeviita@gmail.com"><span>E-MAIL</span><strong>Contato direto ↗</strong></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="#inicio"><img class="brand-mark-image" src="assets/meraxes-mark.png" alt="" width="25" height="25"><span class="brand-name">MERAXES<span class="brand-dot">.</span></span></a>
+      <p>Arquitetado e Desenvolvido por <strong>Fábio M. Devita</strong></p>
+      <span>© <span class="footer-year">2026</span> · ESTUDO DE CASO TÉCNICO</span>
+    </div>
+  </footer>
+</body>
+</html>
