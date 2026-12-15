@@ -116,7 +116,7 @@
         <div class="section-heading">
           <p class="eyebrow">02 — ARQUITETURA DA SOLUÇÃO</p>
           <h2>Responsabilidades claras.<br><em>Fronteiras explícitas.</em></h2>
-          <p class="section-intro">A arquitetura separa experiência, integração, execução de regras e persistência. O frontend conduz a interação; o backend valida e orquestra as operações de negócio.</p>
+          <p class="section-intro">A arquitetura separa a experiência do usuário, a integração, a execução das regras e a persistência. Enquanto o frontend conduz a interação, o backend valida e orquestra as operações de negócio.</p>
         </div>
 
         <div class="architecture-panel">
@@ -198,8 +198,8 @@
         <div class="data-layout">
           <div class="data-copy">
             <div class="data-point"><span class="data-number">01</span><div><h3>Identidade e contexto</h3><p><code>tenants</code>, <code>profiles</code>, <code>roles</code>, <code>permissions</code> e <code>role_permissions</code> estruturam a identidade organizacional e a autorização por perfil.</p></div></div>
-            <div class="data-point"><span class="data-number">02</span><div><h3>Entidades de negócio</h3><p>Veículos, clientes, consignações, vendas, contratos, reservas e estruturas financeiras mantêm relações explícitas por chaves e referências de domínio.</p></div></div>
-            <div class="data-point"><span class="data-number">03</span><div><h3>Regras no banco</h3><p>RPCs transacionais, constraints, validações e bloqueios concorrentes protegem operações que não podem depender da sequência de ações no navegador.</p></div></div>
+            <div class="data-point"><span class="data-number">02</span><div><h3>Entidades de negócio</h3><p>Veículos, clientes, consignações, vendas, contratos, reservas e estruturas financeiras se relacionam por chaves e referências de domínio explícitas.</p></div></div>
+            <div class="data-point"><span class="data-number">03</span><div><h3>Regras no banco</h3><p>RPCs transacionais, constraints, validações e bloqueios concorrentes protegem operações cuja integridade não pode depender da sequência de ações no navegador.</p></div></div>
             <div class="data-point"><span class="data-number">04</span><div><h3>Rastreabilidade</h3><p>O registro de eventos associa ações a entidades e atores, permitindo reconstruir decisões operacionais relevantes.</p></div></div>
           </div>
           <aside class="data-visual">
@@ -221,7 +221,7 @@
           <div class="metric"><strong>36</strong><span>tabelas com<br>políticas associadas</span></div>
           <div class="metric"><strong>04</strong><span>tabelas com<br>FORCE RLS</span></div>
         </div>
-        <p class="security-note"><strong>Governança e evolução contínua:</strong> A arquitetura combina políticas de RLS no PostgreSQL com funções transacionais (RPCs) para garantir o isolamento por Tenant e o controle de acesso baseado em papéis (RBAC), passando por ciclos contínuos de auditoria, revisão de privilégios e endurecimento (hardening) conforme novos módulos são incorporados.</p>
+        <p class="security-note"><strong>Governança e evolução contínua:</strong> A arquitetura combina políticas de RLS no PostgreSQL e funções transacionais (RPCs) para garantir o isolamento por Tenant e o controle de acesso baseado em papéis (RBAC). A cada novo módulo, esse conjunto passa por auditorias, revisão de privilégios e processos de endurecimento (hardening).</p>
       </div>
     </section>
 
@@ -276,7 +276,7 @@
         <div>
           <p class="eyebrow eyebrow-dark">05 — PROCESSO DE ENGENHARIA</p>
           <h2>IA acelera a execução.<br><em>Responsabilidade não se delega.</em></h2>
-          <p class="process-lead">O desenvolvimento combina engenharia de requisitos, arquitetura orientada a domínio e ferramentas de IA como aceleradores de implementação — mantendo decisões técnicas, revisão e validação sob responsabilidade humana.</p>
+          <p class="process-lead">O desenvolvimento combina engenharia de requisitos, arquitetura orientada a domínio e ferramentas de IA para acelerar a implementação. As decisões técnicas, a revisão e a validação permanecem sob responsabilidade humana.</p>
         </div>
         <div class="process-steps">
           <div class="process-step"><span>01</span><div><strong>Requisitos e domínio</strong><p>Mapeamento de processos, entidades, estados, exceções e critérios de aceite.</p></div></div>
