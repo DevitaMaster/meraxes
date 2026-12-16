@@ -215,8 +215,14 @@ code { padding: 2px 5px; color: #276e65; background: #dfe9e7; font-size: .9em; }
 .showcase-disclaimer { margin: 17px 0 0; color: #78889b; font-size: 9px; line-height: 1.7; }
 .contact-section { padding: 75px 0; background: #142c3d; border-top: 1px solid rgba(121,214,195,.22); }
 .contact-inner { display: grid; grid-template-columns: 1fr .75fr; gap: 70px; align-items: center; }
-.contact-inner h2 { margin: 0; font-size: clamp(35px, 5vw, 54px); line-height: 1.08; letter-spacing: -.055em; }
-.contact-inner > div:first-child > p:last-child { margin: 17px 0 0; color: #9cabb9; font-size: 11px; }
+.contact-profile { max-width: 60ch; min-width: 0; }
+.contact-profile h2 { margin: 0; font-size: clamp(35px, 5vw, 54px); line-height: 1.08; letter-spacing: -.055em; }
+.contact-role { max-width: 60ch; margin: 15px 0 22px; color: var(--accent); font-size: 14px; font-weight: 600; line-height: 1.7; }
+.contact-bio { max-width: 60ch; }
+.contact-bio p { margin: 0 0 14px; color: #b2bfca; font-size: 14.5px; line-height: 1.75; }
+.contact-bio p:last-child { margin-bottom: 0; }
+.contact-specialties { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 23px; }
+.contact-specialties span { padding: 7px 10px; border: 1px solid rgba(121,214,195,.22); border-radius: 3px; color: #b8c8d1; font-size: 11px; line-height: 1.4; letter-spacing: .02em; }
 .contact-links { border-top: 1px solid rgba(255,255,255,.18); }
 .contact-links a { display: flex; justify-content: space-between; gap: 15px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.18); }
 .contact-links a span { color: var(--accent); font-size: 8px; letter-spacing: .15em; }
@@ -328,6 +334,13 @@ code { padding: 2px 5px; color: #276e65; background: #dfe9e7; font-size: .9em; }
   .architecture-principles, .module-grid, .security-metrics, .screenshots-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-grid, .split-heading, .data-layout, .process-grid, .contact-inner, .architecture-layer, .decision-card { min-width: 0; }
   .hero-visual { transform: scale(.72); transform-origin: center; }
+  .contact-profile { max-width: 100%; }
+  .contact-profile h2 { font-size: 42px; }
+  .contact-role { max-width: 60ch; margin: 13px 0 19px; font-size: 13px; }
+  .contact-bio { max-width: 60ch; }
+  .contact-bio p { font-size: 14px; }
+  .contact-specialties { gap: 7px; margin-top: 20px; }
+  .contact-specialties span { font-size: 10.5px; }
   .contact-links a { min-width: 0; }
   .contact-links a strong { overflow-wrap: anywhere; text-align: right; }
 }
