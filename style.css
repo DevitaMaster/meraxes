@@ -609,6 +609,9 @@ code { padding: 2px 5px; color: #276e65; background: #dfe9e7; font-size: .9em; }
   height: 100%;
   object-fit: cover;
   object-position: top center;
+  image-rendering: -webkit-optimize-contrast;
+  transform: translateZ(0);
+  backface-visibility: hidden;
   cursor: zoom-in;
   transition: opacity .22s ease;
 }
@@ -616,17 +619,18 @@ code { padding: 2px 5px; color: #276e65; background: #dfe9e7; font-size: .9em; }
 .carousel-arrow {
   position: absolute;
   z-index: 2;
-  top: 50%;
+  top: 8px;
   display: grid;
-  width: 34px;
-  height: 42px;
+  width: 32px;
+  height: 32px;
   place-items: center;
   padding: 0;
-  transform: translateY(-50%);
-  border: 1px solid rgba(255,255,255,.2);
-  background: rgba(5,12,22,.78);
+  transform: none;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 50%;
+  background: rgba(11, 17, 24, 0.78);
   color: #f2f6f8;
-  font-size: 27px;
+  font-size: 22px;
   line-height: 1;
   cursor: pointer;
   transition: background .2s ease, border-color .2s ease;
@@ -690,8 +694,26 @@ body.lightbox-open { overflow: hidden; }
 .lightbox-copy { padding: 12px 0 15px; }
 .lightbox-copy h2 { margin: 0 0 5px; color: #f0f4f6; font-size: clamp(17px, 2.2vw, 22px); letter-spacing: -.025em; }
 .lightbox-copy p { margin: 0; color: #9cabb9; font-size: 11px; line-height: 1.6; }
-.lightbox-image-scroll { max-height: 82vh; min-height: 120px; overflow-y: auto; overscroll-behavior: contain; background: #070d16; scrollbar-color: #49616e #101d2e; }
-.lightbox-image { display: block; width: 100%; height: auto; object-fit: contain; object-position: top center; }
+.lightbox-image-scroll {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-height: 74vh;
+  min-height: 0;
+  overflow: hidden;
+  background: #070d16;
+}
+.lightbox-image {
+  display: block;
+  max-width: 90vw;
+  max-height: 74vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 8px;
+}
 .lightbox-footer { padding-top: 14px; }
 .lightbox-nav { min-height: 42px; padding: 0 14px; border: 1px solid rgba(121,214,195,.3); background: rgba(121,214,195,.06); color: #dce8ec; font: inherit; font-size: 10px; cursor: pointer; }
 .lightbox-nav:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
@@ -707,13 +729,19 @@ body.lightbox-open { overflow: hidden; }
 @media (max-width: 767px) {
   .screenshots-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .carousel-card { padding: 14px; }
-  .carousel-visual { margin: 12px 0; }
+  .carousel-visual {
+    aspect-ratio: 4 / 3;
+    margin: 12px 0;
+    background: #0d1520;
+  }
+  .carousel-image { object-fit: contain; }
   .carousel-caption { min-height: 66px; }
   .carousel-card .placeholder-copy strong { font-size: 13px; }
   .carousel-card .placeholder-copy small { font-size: 10px; }
   .lightbox { padding: 10px; }
   .lightbox-dialog { max-height: 96vh; padding: 13px; }
-  .lightbox-image-scroll { max-height: 82vh; }
+  .lightbox-image-scroll { max-height: 74vh; }
+  .lightbox-image { max-height: 74vh; }
   .lightbox-hint { display: none; }
   .lightbox-footer { gap: 8px; }
   .lightbox-nav { min-height: 44px; padding: 0 10px; }
