@@ -14,6 +14,7 @@
   <link rel="icon" type="image/png" href="./assets/meraxes-mark_180x180.png">
   <link rel="apple-touch-icon" href="./assets/meraxes-mark_180x180.png">
   <link rel="stylesheet" href="style.css">
+  <script src="./script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -351,7 +352,7 @@
       <div class="container">
         <div class="section-heading split-heading">
           <div><p class="eyebrow">06 — SHOWCASE DO PRODUTO</p><h2>Da arquitetura<br><em>à operação.</em></h2></div>
-          <p class="section-intro">Espaço reservado para demonstrar a experiência real do produto, seus módulos e os fluxos operacionais que materializam as decisões de engenharia.</p>
+          <p class="section-intro">Espaço dedicado à experiência real do produto, seus módulos e os fluxos operacionais que materializam as decisões de engenharia.</p>
         </div>
 
         <div class="showcase-video placeholder" aria-label="Espaço reservado para vídeo demonstrativo">
@@ -361,11 +362,42 @@
         </div>
 
         <div class="screenshots-grid">
-          <div class="screenshot placeholder"><span class="placeholder-index">02 / DASHBOARD</span><div class="screen-frame"><div class="screen-top"><i></i><i></i><i></i></div><div class="screen-lines"><b></b><b></b><b></b></div><div class="screen-bars"><i></i><i></i><i></i><i></i></div></div><div class="placeholder-copy"><span>CAPTURA DE TELA</span><strong>Visão gerencial</strong><small>Inserir screenshot do dashboard.</small></div></div>
-          <div class="screenshot placeholder"><span class="placeholder-index">03 / OPERAÇÃO</span><div class="screen-frame"><div class="screen-top"><i></i><i></i><i></i></div><div class="screen-table"><i></i><i></i><i></i><i></i></div></div><div class="placeholder-copy"><span>CAPTURA DE TELA</span><strong>Gestão de veículos</strong><small>Inserir screenshot do módulo de veículos.</small></div></div>
-          <div class="screenshot placeholder"><span class="placeholder-index">04 / FINANCEIRO</span><div class="screen-frame"><div class="screen-top"><i></i><i></i><i></i></div><div class="screen-finance"><b></b><b></b><b></b></div></div><div class="placeholder-copy"><span>CAPTURA DE TELA</span><strong>Fluxo financeiro</strong><small>Inserir screenshot de vendas ou financeiro.</small></div></div>
+          <article class="screenshot carousel-card" data-carousel="portal-publico" aria-label="Carrossel do Portal Público">
+            <div class="carousel-heading"><span class="placeholder-index">02 / PORTAL PÚBLICO</span><span class="carousel-counter" data-counter aria-live="polite">1 / 6</span></div>
+            <div class="carousel-visual">
+              <button class="carousel-arrow carousel-prev" type="button" aria-label="Captura anterior — Portal Público">‹</button>
+              <img class="carousel-image" src="./capturas-de-tela/site-publico/01-home.png" alt="Portal Público — Página inicial e busca rápida" data-carousel-image>
+              <button class="carousel-arrow carousel-next" type="button" aria-label="Próxima captura — Portal Público">›</button>
+            </div>
+            <div class="carousel-caption" aria-live="polite">
+              <div class="placeholder-copy"><span>CAPTURA DE TELA</span><strong data-slide-title>Página inicial e busca rápida</strong><small data-slide-description>Vitrine personalizada por Tenant com busca direta e veículos recentes.</small></div>
+            </div>
+            <button class="carousel-expand" type="button" data-expand>Ampliar captura <span aria-hidden="true">⤢</span></button>
+          </article>
+
+          <article class="screenshot carousel-card carousel-empty" data-carousel="gestao-veiculos" aria-label="Carrossel de Gestão de veículos">
+            <div class="carousel-heading"><span class="placeholder-index">03 / OPERAÇÃO</span><span class="carousel-counter" data-counter>1 / 1</span></div>
+            <div class="carousel-visual carousel-empty-visual">
+              <div class="carousel-empty-state"><span class="empty-state-icon" aria-hidden="true">▧</span><strong>Gestão de veículos</strong><small>Aguardando capturas do módulo</small></div>
+              <button class="carousel-arrow carousel-prev" type="button" aria-label="Captura anterior — Gestão de veículos" disabled>‹</button>
+              <button class="carousel-arrow carousel-next" type="button" aria-label="Próxima captura — Gestão de veículos" disabled>›</button>
+            </div>
+            <div class="carousel-caption"><div class="placeholder-copy"><span>CAPTURA DE TELA</span><strong data-slide-title>Gestão de veículos</strong><small data-slide-description>Aguardando capturas do módulo.</small></div></div>
+            <button class="carousel-expand" type="button" data-expand disabled>Ampliar captura <span aria-hidden="true">⤢</span></button>
+          </article>
+
+          <article class="screenshot carousel-card carousel-empty" data-carousel="fluxo-financeiro" aria-label="Carrossel do Fluxo financeiro">
+            <div class="carousel-heading"><span class="placeholder-index">04 / FINANCEIRO</span><span class="carousel-counter" data-counter>1 / 1</span></div>
+            <div class="carousel-visual carousel-empty-visual">
+              <div class="carousel-empty-state"><span class="empty-state-icon" aria-hidden="true">▧</span><strong>Fluxo financeiro</strong><small>Aguardando capturas do módulo</small></div>
+              <button class="carousel-arrow carousel-prev" type="button" aria-label="Captura anterior — Fluxo financeiro" disabled>‹</button>
+              <button class="carousel-arrow carousel-next" type="button" aria-label="Próxima captura — Fluxo financeiro" disabled>›</button>
+            </div>
+            <div class="carousel-caption"><div class="placeholder-copy"><span>CAPTURA DE TELA</span><strong data-slide-title>Fluxo financeiro</strong><small data-slide-description>Aguardando capturas do módulo.</small></div></div>
+            <button class="carousel-expand" type="button" data-expand disabled>Ampliar captura <span aria-hidden="true">⤢</span></button>
+          </article>
         </div>
-        <p class="showcase-disclaimer">Os quadros acima são placeholders de apresentação. Substitua-os por capturas autorizadas e anonimizadas, sem dados pessoais, credenciais ou informações comerciais de clientes.</p>
+        <p class="showcase-disclaimer">As capturas demonstram a interface do produto. Dados identificáveis, credenciais e informações comerciais devem permanecer anonimizados.</p>
       </div>
     </section>
 
@@ -402,5 +434,32 @@
       <span>© <span class="footer-year">2026</span> · ESTUDO DE CASO TÉCNICO</span>
     </div>
   </footer>
+
+  <div class="lightbox" id="showcase-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-describedby="lightbox-description" aria-hidden="true">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <section class="lightbox-dialog" role="document">
+      <header class="lightbox-header">
+        <div class="lightbox-heading">
+          <span class="lightbox-module" data-lightbox-module>02 / PORTAL PÚBLICO</span>
+          <span class="lightbox-counter" data-lightbox-counter>1 / 6</span>
+        </div>
+        <button class="lightbox-close" type="button" aria-label="Fechar visualização ampliada" data-lightbox-close>✕</button>
+      </header>
+      <div class="lightbox-copy">
+        <h2 id="lightbox-title" data-lightbox-title>Página inicial e busca rápida</h2>
+        <p id="lightbox-description" data-lightbox-description>Vitrine personalizada por Tenant com busca direta e veículos recentes.</p>
+      </div>
+      <div class="lightbox-image-scroll" data-lightbox-scroll tabindex="0">
+        <img class="lightbox-image" data-lightbox-image src="./capturas-de-tela/site-publico/01-home.png" alt="Portal Público — Página inicial e busca rápida">
+      </div>
+      <footer class="lightbox-footer">
+        <button class="lightbox-nav" type="button" data-lightbox-prev>‹ Anterior</button>
+        <span class="lightbox-hint">Use as setas do teclado para navegar</span>
+        <button class="lightbox-nav" type="button" data-lightbox-next>Próxima ›</button>
+      </footer>
+    </section>
+  </div>
+
+  <script>/* O comportamento do showcase está encapsulado em script.js. */</script>
 </body>
 </html>
