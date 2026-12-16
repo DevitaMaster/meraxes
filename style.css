@@ -607,8 +607,8 @@ code { padding: 2px 5px; color: #276e65; background: #dfe9e7; font-size: .9em; }
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top center;
+  object-fit: contain;
+  object-position: center;
   image-rendering: -webkit-optimize-contrast;
   transform: translateZ(0);
   backface-visibility: hidden;
@@ -619,13 +619,13 @@ code { padding: 2px 5px; color: #276e65; background: #dfe9e7; font-size: .9em; }
 .carousel-arrow {
   position: absolute;
   z-index: 2;
-  top: 8px;
+  top: 50%;
   display: grid;
   width: 32px;
   height: 32px;
   place-items: center;
   padding: 0;
-  transform: none;
+  transform: translateY(-50%);
   border: 1px solid rgba(255,255,255,.16);
   border-radius: 50%;
   background: rgba(11, 17, 24, 0.78);
@@ -696,9 +696,6 @@ body.lightbox-open { overflow: hidden; }
 .lightbox-copy h2 { margin: 0 0 5px; color: #f0f4f6; font-size: clamp(17px, 2.2vw, 22px); letter-spacing: -.025em; }
 .lightbox-copy p { margin: 0; color: #9cabb9; font-size: 11px; line-height: 1.6; }
 .lightbox-image-scroll {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   flex: 1;
   min-height: 0;
   display: flex;
@@ -710,10 +707,10 @@ body.lightbox-open { overflow: hidden; }
 }
 .lightbox-image {
   display: block;
-  max-width: 100%;
-  max-height: 100%;
   width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: calc(92vh - 175px);
   object-fit: contain;
 }
 .lightbox-footer { padding-top: 14px; }
@@ -726,7 +723,6 @@ body.lightbox-open { overflow: hidden; }
 @media (min-width: 768px) and (max-width: 1024px) {
   .screenshots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .carousel-card:last-child { grid-column: 1 / -1; }
-  .carousel-card:last-child .carousel-visual { aspect-ratio: 16 / 7; }
 }
 @media (max-width: 767px) {
   .screenshots-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
@@ -738,14 +734,18 @@ body.lightbox-open { overflow: hidden; }
   .carousel-image {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: top center;
+    object-fit: contain;
+    object-position: center;
+    image-rendering: -webkit-optimize-contrast;
+    transform: translateZ(0);
+    backface-visibility: hidden;
   }
   .carousel-caption { min-height: 66px; }
   .carousel-card .placeholder-copy strong { font-size: 13px; }
   .carousel-card .placeholder-copy small { font-size: 10px; }
   .lightbox { padding: 10px; }
   .lightbox-dialog { max-height: 92vh; padding: 13px; }
+  .lightbox-image { max-height: calc(92vh - 155px); }
   .lightbox-hint { display: none; }
   .lightbox-footer { gap: 8px; }
   .lightbox-nav { min-height: 44px; padding: 0 10px; }
