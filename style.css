@@ -680,7 +680,8 @@ body.lightbox-open { overflow: hidden; }
   display: flex;
   flex-direction: column;
   width: min(1180px, 100%);
-  max-height: 92vh;
+  height: 90vh;
+  max-height: 90vh;
   overflow: hidden;
   padding: 20px;
   border: 1px solid rgba(121,214,195,.25);
@@ -710,7 +711,7 @@ body.lightbox-open { overflow: hidden; }
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: calc(92vh - 175px);
+  max-height: 100%;
   object-fit: contain;
 }
 .lightbox-footer { padding-top: 14px; }
@@ -744,8 +745,7 @@ body.lightbox-open { overflow: hidden; }
   .carousel-card .placeholder-copy strong { font-size: 13px; }
   .carousel-card .placeholder-copy small { font-size: 10px; }
   .lightbox { padding: 10px; }
-  .lightbox-dialog { max-height: 92vh; padding: 13px; }
-  .lightbox-image { max-height: calc(92vh - 155px); }
+  .lightbox-dialog { height: 92vh; max-height: 92vh; padding: 13px; }
   .lightbox-hint { display: none; }
   .lightbox-footer { gap: 8px; }
   .lightbox-nav { min-height: 44px; padding: 0 10px; }
