@@ -247,15 +247,16 @@ code { padding: 2px 5px; color: #276e65; background: #dfe9e7; font-size: .9em; }
   }
 
   .problem-grid,
-  .architecture-principles,
-  .module-grid,
-  .security-metrics,
   .screenshots-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .architecture-principles,
   .module-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .security-metrics {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
